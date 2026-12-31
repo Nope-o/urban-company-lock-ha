@@ -25,10 +25,12 @@ The Urban Company website asks for a browser CAPTCHA at sign-in. Home Assistant 
 
 1. Sign in at [urbancompany.com/auth](https://www.urbancompany.com/auth) and open the page showing your lock.
 2. In Chrome DevTools **Network**, open the successful `getDiscoveryScreenData` request where `discoveryPage` is `store_homescreen` and the response contains the lock.
-3. Copy `x-device-id` and `x-session-id` from **Request Headers**, then copy `cityKey`, `homescreenAddress.placeId`, `homescreenAddress.formattedAddress`, and `locationDetails.lat`/`long` from **Request Payload**.
-4. In Home Assistant, go to **Settings → Devices & services → Add integration → Urban Company Lock** and enter all seven values from that same request. Do not share the session IDs, place ID, formatted address, coordinates, or a raw HAR.
+3. Copy `x-device-id` and `x-session-id` from **Request Headers**. These are the only values the integration asks for.
+4. In Home Assistant, go to **Settings → Devices & services → Add integration → Urban Company Lock** and enter both values. Do not share them or a raw HAR.
 
-The integration stores the request values in Home Assistant and polls the store homescreen every five minutes. It uses the exact coordinates from Urban Company's successful browser request so the request matches the website.
+The integration stores the two request header values in Home Assistant and polls the store homescreen every five minutes. It tries a minimal request first and adds city and page context only as fallback.
+
+The fallback city is currently `city_agra_v2`, taken from the working browser capture. The minimal request is tried first and does not send a city.
 
 If the browser session expires, open the integration's **Configure** page and replace the values with those from a fresh website sign-in. The integration validates them before saving.
 

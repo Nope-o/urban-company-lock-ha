@@ -21,27 +21,43 @@ def build_discovery_headers(device_id: str, session_id: str) -> dict[str, str]:
     }
 
 
-def build_discovery_payload(
-    city_key: str,
-    latitude: float,
-    longitude: float,
-    place_id: str,
-    formatted_address: str,
-) -> dict[str, Any]:
-    """Build the store homescreen request that includes the Native lock card."""
-    return {
-        "city_key": None,
-        "cityKey": city_key,
-        "countryKey": "IND",
-        "discoveryPage": "store_homescreen",
-        "locationDetails": {
-            "lat": latitude,
-            "long": longitude,
-        },
-        "homescreenAddress": {
-            "ucAddress": {},
-            "placeId": place_id,
-            "formattedAddress": formatted_address,
-        },
-        "visibleBottomTabs": ["homescreen", "rewards", "store_homescreen"],
-    }
+def build_discovery_payloads(
+    city_key: str, latitude: float, longitude: float
+) -> list[tuple[str, dict[str, Any]]]:
+    """Return progressively fuller read-only discovery requests.
+
+    The first request tests whether the browser device/session headers identify
+    the account by themselves. Later requests add the city, then the rest of
+    the web client's page context as compatibility fallbacks.
+    """
+    return [
+        ("minimal", {"discoveryPage": "store_homescreen"}),
+        (
+            "city",
+            {
+                "cityKey": city_key,
+                "countryKey": "IND",
+                "discoveryPage": "store_homescreen",
+            },
+        ),
+        (
+            "web_context",
+            {
+                "city_key": None,
+                "cityKey": city_key,
+                "countryKey": "IND",
+                "discoveryPage": "store_homescreen",
+                "locationDetails": {"lat": latitude, "long": longitude},
+                "homescreenAddress": {
+                    "ucAddress": {},
+                    "placeId": "",
+                    "formattedAddress": "",
+                },
+                "visibleBottomTabs": [
+                    "homescreen",
+                    "rewards",
+                    "store_homescreen",
+                ],
+            },
+        ),
+    ]

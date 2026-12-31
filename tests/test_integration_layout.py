@@ -26,8 +26,8 @@ class IntegrationLayoutTests(unittest.TestCase):
             "Browser x-session-id",
         )
         self.assertEqual(
-            translations["config"]["step"]["user"]["data"]["latitude"],
-            "Website locationDetails.lat",
+            set(translations["config"]["step"]["user"]["data"]),
+            {"device_id", "session_id"},
         )
         self.assertFalse((INTEGRATION / "strings.json").exists())
 

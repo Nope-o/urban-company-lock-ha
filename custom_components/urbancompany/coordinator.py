@@ -12,13 +12,9 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 
 from .api import UrbanCompanyApiError, UrbanCompanyAuthError, UrbanCompanyClient
 from .const import (
-    CONF_CITY_KEY,
     CONF_DEVICE_ID,
-    CONF_FORMATTED_ADDRESS,
-    CONF_LATITUDE,
-    CONF_LONGITUDE,
-    CONF_PLACE_ID,
     CONF_SESSION_ID,
+    DEFAULT_CITY_KEY,
     DOMAIN,
 )
 from .parsing import LockCard
@@ -30,31 +26,15 @@ class UrbanCompanyCoordinator(DataUpdateCoordinator[dict[str, LockCard]]):
     """Poll the website discovery endpoint for lock card data."""
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
-        city_key = entry.options.get(CONF_CITY_KEY, entry.data[CONF_CITY_KEY])
         device_id = entry.options.get(CONF_DEVICE_ID, entry.data[CONF_DEVICE_ID])
         session_id = entry.options.get(CONF_SESSION_ID, entry.data[CONF_SESSION_ID])
-        place_id = entry.options.get(
-            CONF_PLACE_ID, entry.data.get(CONF_PLACE_ID, "")
-        )
-        formatted_address = entry.options.get(
-            CONF_FORMATTED_ADDRESS,
-            entry.data.get(CONF_FORMATTED_ADDRESS, ""),
-        )
-        latitude = entry.options.get(
-            CONF_LATITUDE, entry.data.get(CONF_LATITUDE, hass.config.latitude)
-        )
-        longitude = entry.options.get(
-            CONF_LONGITUDE, entry.data.get(CONF_LONGITUDE, hass.config.longitude)
-        )
         self._client = UrbanCompanyClient(
             async_get_clientsession(hass),
-            city_key,
+            DEFAULT_CITY_KEY,
             device_id,
             session_id,
-            latitude,
-            longitude,
-            place_id,
-            formatted_address,
+            hass.config.latitude,
+            hass.config.longitude,
         )
         super().__init__(
             hass,

@@ -16,27 +16,23 @@ PAYLOAD_SPEC.loader.exec_module(PAYLOAD_MODULE)
 
 
 class DiscoveryPayloadTests(unittest.TestCase):
-    """Verify the endpoint is queried for the page that includes the lock."""
+    """Verify minimal request variants and browser session headers."""
 
-    def test_uses_store_homescreen_and_passed_website_coordinates(self):
-        payload = PAYLOAD_MODULE.build_discovery_payload(
-            "city_example_v2",
-            27.2,
-            78.0,
-            "place-id",
-            "Formatted address",
-        )
+    def test_tries_headers_only_request_before_page_context(self):
+        variants = PAYLOAD_MODULE.build_discovery_payloads("city_example_v2", 27.2, 78.0)
 
-        self.assertEqual(payload["discoveryPage"], "store_homescreen")
-        self.assertEqual(payload["cityKey"], "city_example_v2")
-        self.assertEqual(payload["locationDetails"], {"lat": 27.2, "long": 78.0})
+        self.assertEqual(variants[0], ("minimal", {"discoveryPage": "store_homescreen"}))
         self.assertEqual(
-            payload["homescreenAddress"],
+            variants[1][1],
             {
-                "ucAddress": {},
-                "placeId": "place-id",
-                "formattedAddress": "Formatted address",
+                "cityKey": "city_example_v2",
+                "countryKey": "IND",
+                "discoveryPage": "store_homescreen",
             },
+        )
+        self.assertEqual(
+            variants[2][1]["locationDetails"],
+            {"lat": 27.2, "long": 78.0},
         )
 
     def test_headers_use_browser_session_ids_without_bearer_token(self):
