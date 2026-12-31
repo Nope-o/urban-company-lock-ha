@@ -9,6 +9,8 @@ def build_discovery_payload(
     city_key: str,
     latitude: float,
     longitude: float,
+    place_id: str,
+    formatted_address: str,
 ) -> dict[str, Any]:
     """Build the store homescreen request that includes the Native lock card."""
     return {
@@ -22,8 +24,8 @@ def build_discovery_payload(
         },
         "homescreenAddress": {
             "ucAddress": {},
-            "placeId": "",
-            "formattedAddress": "",
+            "placeId": place_id,
+            "formattedAddress": formatted_address,
         },
         "visibleBottomTabs": ["homescreen", "rewards", "store_homescreen"],
     }

@@ -3,17 +3,20 @@
     "step": {
       "user": {
         "title": "Connect an Urban Company lock",
-        "description": "Paste the session token from your completed Urban Company website sign-in. The token is stored in this Home Assistant config entry.",
+        "description": "Paste the session token from your completed Urban Company website sign-in. Copy the city key, place ID, and formatted address from the store_homescreen request payload in DevTools. These values are stored only in Home Assistant.",
         "data": {
           "access_token": "Website session token",
-          "city_key": "Urban Company city key"
+          "city_key": "Urban Company city key",
+          "place_id": "Website home address place ID",
+          "formatted_address": "Website formatted home address"
         }
       }
     },
     "error": {
       "invalid_auth": "The session token was rejected. Sign in again on the Urban Company website and paste the new token.",
       "cannot_connect": "Could not read lock data from Urban Company. Check the Home Assistant logs and try again.",
-      "no_lock": "The account response did not contain a Native lock card. Check the city key and the account used to sign in."
+      "address_required": "Enter the place ID and formatted address from the successful store_homescreen request payload.",
+      "no_lock": "The discovery response did not contain a Native lock card. Check the city key, place ID, and formatted address against the store_homescreen request in DevTools."
     },
     "abort": {
       "already_configured": "An Urban Company account is already configured."
@@ -23,17 +26,20 @@
     "step": {
       "init": {
         "title": "Refresh Urban Company session",
-        "description": "Paste a current website session token. The integration checks it before saving.",
+        "description": "Paste a current website session token and the home address values from the store_homescreen request payload. The integration checks them before saving.",
         "data": {
           "access_token": "Website session token",
-          "city_key": "Urban Company city key"
+          "city_key": "Urban Company city key",
+          "place_id": "Website home address place ID",
+          "formatted_address": "Website formatted home address"
         }
       }
     },
     "error": {
       "invalid_auth": "The session token was rejected. Sign in again on the Urban Company website and paste the new token.",
       "cannot_connect": "Could not read lock data from Urban Company. Check the Home Assistant logs and try again.",
-      "no_lock": "The account response did not contain a Native lock card. Check the city key and the account used to sign in."
+      "address_required": "Enter the place ID and formatted address from the successful store_homescreen request payload.",
+      "no_lock": "The discovery response did not contain a Native lock card. Check the city key, place ID, and formatted address against the store_homescreen request in DevTools."
     }
   }
 }

@@ -7,6 +7,8 @@ PLATFORMS = [Platform.SENSOR]
 
 CONF_ACCESS_TOKEN = "access_token"
 CONF_CITY_KEY = "city_key"
+CONF_PLACE_ID = "place_id"
+CONF_FORMATTED_ADDRESS = "formatted_address"
 CONF_DEVICE_ID = "device_id"
 CONF_SESSION_ID = "session_id"
 

@@ -25,8 +25,8 @@ The Urban Company website asks for a browser CAPTCHA at sign-in. Home Assistant 
 
 1. Sign in at [urbancompany.com/auth](https://www.urbancompany.com/auth) and open the page showing your lock.
 2. In Chrome DevTools **Network**, select the successful `validateLogin` request and find `success → data → token` in its **Response** tab.
-3. In Home Assistant, go to **Settings → Devices & services → Add integration → Urban Company Lock**. Paste that token into the password field. Keep it private; do not put it in an issue, chat, or screenshot.
-4. Leave the city key as `city_agra_v2` if that matches the city used by your account. Otherwise, use the `cityKey` value from the successful `getDiscoveryScreenData` request payload.
+3. In DevTools Network, open the successful `getDiscoveryScreenData` request where `discoveryPage` is `store_homescreen`. Copy `cityKey` and the `homescreenAddress.placeId` and `homescreenAddress.formattedAddress` values from **Request Payload**. Keep the address values local to Home Assistant.
+4. In Home Assistant, go to **Settings → Devices & services → Add integration → Urban Company Lock**. Enter the token and those three request values. Keep the token and address private; do not put them in an issue, chat, or screenshot.
 
 The integration sends the token directly from Home Assistant to Urban Company's discovery endpoint. It stores the token in the config entry and polls the homescreen every five minutes. The request uses the Home Assistant latitude and longitude, so set the correct home location in **Settings → System → General**.
 

@@ -11,7 +11,15 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import UrbanCompanyApiError, UrbanCompanyAuthError, UrbanCompanyClient
-from .const import CONF_ACCESS_TOKEN, CONF_CITY_KEY, CONF_DEVICE_ID, CONF_SESSION_ID, DOMAIN
+from .const import (
+    CONF_ACCESS_TOKEN,
+    CONF_CITY_KEY,
+    CONF_DEVICE_ID,
+    CONF_FORMATTED_ADDRESS,
+    CONF_PLACE_ID,
+    CONF_SESSION_ID,
+    DOMAIN,
+)
 from .parsing import LockCard
 
 _LOGGER = logging.getLogger(__package__)
@@ -23,6 +31,13 @@ class UrbanCompanyCoordinator(DataUpdateCoordinator[dict[str, LockCard]]):
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
         access_token = entry.options.get(CONF_ACCESS_TOKEN, entry.data[CONF_ACCESS_TOKEN])
         city_key = entry.options.get(CONF_CITY_KEY, entry.data[CONF_CITY_KEY])
+        place_id = entry.options.get(
+            CONF_PLACE_ID, entry.data.get(CONF_PLACE_ID, "")
+        )
+        formatted_address = entry.options.get(
+            CONF_FORMATTED_ADDRESS,
+            entry.data.get(CONF_FORMATTED_ADDRESS, ""),
+        )
         self._client = UrbanCompanyClient(
             async_get_clientsession(hass),
             access_token,
@@ -31,6 +46,8 @@ class UrbanCompanyCoordinator(DataUpdateCoordinator[dict[str, LockCard]]):
             entry.data[CONF_SESSION_ID],
             hass.config.latitude,
             hass.config.longitude,
+            place_id,
+            formatted_address,
         )
         super().__init__(
             hass,

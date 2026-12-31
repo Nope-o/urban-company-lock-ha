@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import aiohttp
+import logging
 
 from .const import API_URL
 from .parsing import LockCard, parse_lock_cards
 from .payload import build_discovery_payload
+
+_LOGGER = logging.getLogger(__name__)
 
 
 class UrbanCompanyApiError(Exception):
@@ -29,6 +32,8 @@ class UrbanCompanyClient:
         session_id: str,
         latitude: float,
         longitude: float,
+        place_id: str,
+        formatted_address: str,
     ) -> None:
         self._session = session
         self._access_token = access_token
@@ -37,6 +42,8 @@ class UrbanCompanyClient:
         self._session_id = session_id
         self._latitude = latitude
         self._longitude = longitude
+        self._place_id = place_id
+        self._formatted_address = formatted_address
 
     @property
     def _headers(self) -> dict[str, str]:
@@ -64,12 +71,18 @@ class UrbanCompanyClient:
                     self._city_key,
                     self._latitude,
                     self._longitude,
+                    self._place_id,
+                    self._formatted_address,
                 ),
                 timeout=aiohttp.ClientTimeout(total=20),
             ) as response:
                 if response.status in (401, 403):
                     raise UrbanCompanyAuthError("The Urban Company session was rejected")
                 if response.status != 200:
+                    _LOGGER.warning(
+                        "Urban Company discovery request returned HTTP %s",
+                        response.status,
+                    )
                     raise UrbanCompanyApiError(
                         f"Urban Company returned HTTP {response.status}"
                     )

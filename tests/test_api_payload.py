@@ -19,11 +19,25 @@ class DiscoveryPayloadTests(unittest.TestCase):
     """Verify the endpoint is queried for the page that includes the lock."""
 
     def test_uses_store_homescreen_and_ha_coordinates(self):
-        payload = PAYLOAD_MODULE.build_discovery_payload("city_example_v2", 27.2, 78.0)
+        payload = PAYLOAD_MODULE.build_discovery_payload(
+            "city_example_v2",
+            27.2,
+            78.0,
+            "place-id",
+            "Formatted address",
+        )
 
         self.assertEqual(payload["discoveryPage"], "store_homescreen")
         self.assertEqual(payload["cityKey"], "city_example_v2")
         self.assertEqual(payload["locationDetails"], {"lat": 27.2, "long": 78.0})
+        self.assertEqual(
+            payload["homescreenAddress"],
+            {
+                "ucAddress": {},
+                "placeId": "place-id",
+                "formattedAddress": "Formatted address",
+            },
+        )
 
 
 if __name__ == "__main__":
