@@ -22,8 +22,12 @@ class IntegrationLayoutTests(unittest.TestCase):
             (INTEGRATION / "translations" / "en.json").read_text()
         )
         self.assertEqual(
-            translations["config"]["step"]["user"]["data"]["access_token"],
-            "Website session token",
+            translations["config"]["step"]["user"]["data"]["session_id"],
+            "Browser x-session-id",
+        )
+        self.assertEqual(
+            translations["config"]["step"]["user"]["data"]["latitude"],
+            "Website locationDetails.lat",
         )
         self.assertFalse((INTEGRATION / "strings.json").exists())
 

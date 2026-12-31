@@ -21,16 +21,16 @@ Copy `custom_components/urbancompany` into the `custom_components` directory of 
 
 ## Set up
 
-The Urban Company website asks for a browser CAPTCHA at sign-in. Home Assistant cannot complete that browser challenge, so this version uses a session token from a sign-in you complete on the website:
+The Urban Company website asks for a browser CAPTCHA at sign-in. Home Assistant cannot complete that browser challenge, so sign in on the website first and copy the session-bound request values locally. The captured lock-discovery request does not send the `validateLogin` response token as a Bearer token; it reuses the browser's `x-device-id` and `x-session-id`.
 
 1. Sign in at [urbancompany.com/auth](https://www.urbancompany.com/auth) and open the page showing your lock.
-2. In Chrome DevTools **Network**, select the successful `validateLogin` request and find `success → data → token` in its **Response** tab.
-3. In DevTools Network, open the successful `getDiscoveryScreenData` request where `discoveryPage` is `store_homescreen`. Copy `cityKey` and the `homescreenAddress.placeId` and `homescreenAddress.formattedAddress` values from **Request Payload**. Keep the address values local to Home Assistant.
-4. In Home Assistant, go to **Settings → Devices & services → Add integration → Urban Company Lock**. Enter the token and those three request values. Keep the token and address private; do not put them in an issue, chat, or screenshot.
+2. In Chrome DevTools **Network**, open the successful `getDiscoveryScreenData` request where `discoveryPage` is `store_homescreen` and the response contains the lock.
+3. Copy `x-device-id` and `x-session-id` from **Request Headers**, then copy `cityKey`, `homescreenAddress.placeId`, `homescreenAddress.formattedAddress`, and `locationDetails.lat`/`long` from **Request Payload**.
+4. In Home Assistant, go to **Settings → Devices & services → Add integration → Urban Company Lock** and enter all seven values from that same request. Do not share the session IDs, place ID, formatted address, coordinates, or a raw HAR.
 
-The integration sends the token directly from Home Assistant to Urban Company's discovery endpoint. It stores the token in the config entry and polls the homescreen every five minutes. The request uses the Home Assistant latitude and longitude, so set the correct home location in **Settings → System → General**.
+The integration stores the request values in Home Assistant and polls the store homescreen every five minutes. It uses the exact coordinates from Urban Company's successful browser request so the request matches the website.
 
-If the token expires, open the integration's **Configure** page and paste a new token from a fresh website sign-in. The integration validates the new token before saving it.
+If the browser session expires, open the integration's **Configure** page and replace the values with those from a fresh website sign-in. The integration validates them before saving.
 
 ## Development
 

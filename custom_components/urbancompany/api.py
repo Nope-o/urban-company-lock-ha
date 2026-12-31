@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
-import aiohttp
 import logging
+
+import aiohttp
 
 from .const import API_URL
 from .parsing import LockCard, parse_lock_cards
-from .payload import build_discovery_payload
+from .payload import build_discovery_headers, build_discovery_payload
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -17,16 +18,15 @@ class UrbanCompanyApiError(Exception):
 
 
 class UrbanCompanyAuthError(UrbanCompanyApiError):
-    """The supplied website session token was rejected."""
+    """The supplied browser session identifiers were rejected."""
 
 
 class UrbanCompanyClient:
-    """Read lock cards using a user-provided website session token."""
+    """Read lock cards using IDs from the user's active website session."""
 
     def __init__(
         self,
         session: aiohttp.ClientSession,
-        access_token: str,
         city_key: str,
         device_id: str,
         session_id: str,
@@ -36,7 +36,6 @@ class UrbanCompanyClient:
         formatted_address: str,
     ) -> None:
         self._session = session
-        self._access_token = access_token
         self._city_key = city_key
         self._device_id = device_id
         self._session_id = session_id
@@ -47,22 +46,10 @@ class UrbanCompanyClient:
 
     @property
     def _headers(self) -> dict[str, str]:
-        return {
-            "Authorization": f"Bearer {self._access_token}",
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-            "x-brand-key": "urbanCompany",
-            "x-device-id": self._device_id,
-            "x-device-os": "desktop_web",
-            "x-preferred-language": "english",
-            "x-session-id": self._session_id,
-            "x-version-code": "4.273.58",
-            "x-version-name": "web_v4.273.58",
-            "react-bundle-version": "1025",
-        }
+        return build_discovery_headers(self._device_id, self._session_id)
 
     async def async_get_locks(self) -> list[LockCard]:
-        """Fetch the homescreen and return the Native lock cards."""
+        """Fetch the store homescreen and return the Native lock cards."""
         try:
             async with self._session.post(
                 API_URL,
@@ -94,4 +81,21 @@ class UrbanCompanyClient:
 
         if not isinstance(body, dict) or body.get("isError") is True:
             raise UrbanCompanyApiError("Urban Company returned an error response")
-        return parse_lock_cards(body)
+        locks = parse_lock_cards(body)
+        if not locks:
+            success = body.get("success")
+            data = success.get("data") if isinstance(success, dict) else None
+            keys = sorted(str(key) for key in body.keys())
+            data_keys = (
+                sorted(str(key) for key in data.keys())
+                if isinstance(data, dict)
+                else []
+            )
+            _LOGGER.warning(
+                "Urban Company discovery returned no Native lock card "
+                "(response_keys=%s, success_data_keys=%s, data_type=%s)",
+                keys,
+                data_keys,
+                type(data).__name__,
+            )
+        return locks

@@ -18,7 +18,7 @@ PAYLOAD_SPEC.loader.exec_module(PAYLOAD_MODULE)
 class DiscoveryPayloadTests(unittest.TestCase):
     """Verify the endpoint is queried for the page that includes the lock."""
 
-    def test_uses_store_homescreen_and_ha_coordinates(self):
+    def test_uses_store_homescreen_and_passed_website_coordinates(self):
         payload = PAYLOAD_MODULE.build_discovery_payload(
             "city_example_v2",
             27.2,
@@ -38,6 +38,13 @@ class DiscoveryPayloadTests(unittest.TestCase):
                 "formattedAddress": "Formatted address",
             },
         )
+
+    def test_headers_use_browser_session_ids_without_bearer_token(self):
+        headers = PAYLOAD_MODULE.build_discovery_headers("device-value", "session-value")
+
+        self.assertEqual(headers["x-device-id"], "device-value")
+        self.assertEqual(headers["x-session-id"], "session-value")
+        self.assertNotIn("Authorization", headers)
 
 
 if __name__ == "__main__":
