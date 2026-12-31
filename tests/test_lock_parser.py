@@ -1,8 +1,18 @@
 """Tests for lock-card parsing."""
 
+import importlib.util
+import sys
 import unittest
+from pathlib import Path
 
-from urban_company_web.lock_parser import parse_lock_cards
+PARSER_PATH = Path(__file__).parents[1] / "custom_components" / "urbancompany" / "parsing.py"
+PARSER_SPEC = importlib.util.spec_from_file_location("urbancompany_test_parser", PARSER_PATH)
+if PARSER_SPEC is None or PARSER_SPEC.loader is None:
+    raise RuntimeError("Could not load the Urban Company parser")
+PARSER_MODULE = importlib.util.module_from_spec(PARSER_SPEC)
+sys.modules[PARSER_SPEC.name] = PARSER_MODULE
+PARSER_SPEC.loader.exec_module(PARSER_MODULE)
+parse_lock_cards = PARSER_MODULE.parse_lock_cards
 
 
 class LockParserTests(unittest.TestCase):

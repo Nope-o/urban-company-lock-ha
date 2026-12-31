@@ -12,7 +12,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
 from .coordinator import UrbanCompanyCoordinator
-from urban_company_web.lock_parser import LockCard
+from .parsing import LockCard
 
 
 async def async_setup_entry(

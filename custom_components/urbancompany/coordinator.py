@@ -12,7 +12,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 
 from .api import UrbanCompanyApiError, UrbanCompanyAuthError, UrbanCompanyClient
 from .const import CONF_ACCESS_TOKEN, CONF_CITY_KEY, CONF_DEVICE_ID, CONF_SESSION_ID, DOMAIN
-from urban_company_web.lock_parser import LockCard
+from .parsing import LockCard
 
 _LOGGER = logging.getLogger(__package__)
 

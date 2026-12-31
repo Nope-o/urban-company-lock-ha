@@ -7,7 +7,7 @@ from typing import Any
 import aiohttp
 
 from .const import API_URL
-from urban_company_web.lock_parser import LockCard, parse_lock_cards
+from .parsing import LockCard, parse_lock_cards
 
 
 class UrbanCompanyApiError(Exception):
