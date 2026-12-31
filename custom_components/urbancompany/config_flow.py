@@ -84,7 +84,7 @@ class UrbanCompanyConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return UrbanCompanyOptionsFlow()
 
 
-class UrbanCompanyOptionsFlow(config_entries.OptionsFlowWithReload):
+class UrbanCompanyOptionsFlow(config_entries.OptionsFlow):
     """Allow the user to replace an expired session token."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None):

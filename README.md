@@ -12,7 +12,7 @@ The battery is not returned as a separate numeric field in the captured response
 ### HACS custom repository
 
 1. In HACS, open **Integrations** and choose **Custom repositories** from the menu.
-2. Add `https://github.com/Nope-o/urban-company-native-ha` as an **Integration**.
+2. Add `https://github.com/Nope-o/urban-company-lock-ha` as an **Integration**.
 3. Install **Urban Company Lock** and restart Home Assistant.
 
 ### Manual install
