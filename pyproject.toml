@@ -1,6 +1,6 @@
 [project]
 name = "urban-company-lock-ha"
-version = "0.3.3"
+version = "0.3.4"
 description = "Urban Company lock name and battery sensors for Home Assistant"
 readme = "README.md"
 requires-python = ">=3.11"

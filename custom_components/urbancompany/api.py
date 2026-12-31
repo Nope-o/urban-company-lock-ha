@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 import aiohttp
 
 from .const import API_URL
 from .parsing import LockCard, parse_lock_cards
+from .payload import build_discovery_payload
 
 
 class UrbanCompanyApiError(Exception):
@@ -55,31 +54,17 @@ class UrbanCompanyClient:
             "react-bundle-version": "1025",
         }
 
-    def _payload(self) -> dict[str, Any]:
-        return {
-            "city_key": None,
-            "cityKey": self._city_key,
-            "countryKey": "IND",
-            "discoveryPage": "homescreen",
-            "locationDetails": {
-                "lat": self._latitude,
-                "long": self._longitude,
-            },
-            "homescreenAddress": {
-                "ucAddress": {},
-                "placeId": "",
-                "formattedAddress": "",
-            },
-            "visibleBottomTabs": ["homescreen", "rewards", "store_homescreen"],
-        }
-
     async def async_get_locks(self) -> list[LockCard]:
         """Fetch the homescreen and return the Native lock cards."""
         try:
             async with self._session.post(
                 API_URL,
                 headers=self._headers,
-                json=self._payload(),
+                json=build_discovery_payload(
+                    self._city_key,
+                    self._latitude,
+                    self._longitude,
+                ),
                 timeout=aiohttp.ClientTimeout(total=20),
             ) as response:
                 if response.status in (401, 403):

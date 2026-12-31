@@ -1,0 +1,30 @@
+"""Tests for the Urban Company discovery request payload."""
+
+import importlib.util
+import sys
+import unittest
+from pathlib import Path
+
+
+PAYLOAD_PATH = Path(__file__).parents[1] / "custom_components" / "urbancompany" / "payload.py"
+PAYLOAD_SPEC = importlib.util.spec_from_file_location("urbancompany_test_payload", PAYLOAD_PATH)
+if PAYLOAD_SPEC is None or PAYLOAD_SPEC.loader is None:
+    raise RuntimeError("Could not load the Urban Company payload builder")
+PAYLOAD_MODULE = importlib.util.module_from_spec(PAYLOAD_SPEC)
+sys.modules[PAYLOAD_SPEC.name] = PAYLOAD_MODULE
+PAYLOAD_SPEC.loader.exec_module(PAYLOAD_MODULE)
+
+
+class DiscoveryPayloadTests(unittest.TestCase):
+    """Verify the endpoint is queried for the page that includes the lock."""
+
+    def test_uses_store_homescreen_and_ha_coordinates(self):
+        payload = PAYLOAD_MODULE.build_discovery_payload("city_example_v2", 27.2, 78.0)
+
+        self.assertEqual(payload["discoveryPage"], "store_homescreen")
+        self.assertEqual(payload["cityKey"], "city_example_v2")
+        self.assertEqual(payload["locationDetails"], {"lat": 27.2, "long": 78.0})
+
+
+if __name__ == "__main__":
+    unittest.main()
