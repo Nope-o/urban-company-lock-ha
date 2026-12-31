@@ -32,6 +32,8 @@ class UrbanCompanyClient:
         session_id: str,
         latitude: float,
         longitude: float,
+        place_id: str = "",
+        formatted_address: str = "",
     ) -> None:
         self._session = session
         self._city_key = city_key
@@ -39,6 +41,8 @@ class UrbanCompanyClient:
         self._session_id = session_id
         self._latitude = latitude
         self._longitude = longitude
+        self._place_id = place_id
+        self._formatted_address = formatted_address
 
     @property
     def _headers(self) -> dict[str, str]:
@@ -51,7 +55,11 @@ class UrbanCompanyClient:
         last_status: int | None = None
 
         for variant, payload in build_discovery_payloads(
-            self._city_key, self._latitude, self._longitude
+            self._city_key,
+            self._latitude,
+            self._longitude,
+            self._place_id,
+            self._formatted_address,
         ):
             try:
                 async with self._session.post(

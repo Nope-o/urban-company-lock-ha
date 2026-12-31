@@ -29,7 +29,7 @@ The web home screen calls:
 POST /api/v2/growth/customerHomescreen/getDiscoveryScreenData
 ```
 
-The capture showed no Native lock in requests with `discoveryPage: homescreen`; the lock card appeared in the request with `discoveryPage: store_homescreen`. The two requests otherwise used the same city, address, coordinates, device ID, and session ID. Since only one captured request proves that the full web payload works, the integration now tests a minimal `store_homescreen` body first, then adds city context and finally the remaining page fields. This directly tests whether the session headers alone are enough.
+The capture showed no Native lock in requests with `discoveryPage: homescreen`; the lock card appeared in the request with `discoveryPage: store_homescreen`. The two requests otherwise used the same city, address, coordinates, device ID, and session ID. The latest Home Assistant log showed that an ID-only body and a city-only body return HTTP 500; the full page shape returns HTTP 200 but no lock when `homescreenAddress.placeId` and `formattedAddress` are blank. The saved successful request has both address fields populated. The integration therefore starts with the ID-only probe and asks for exact browser page context if that probe fails.
 
 Its response includes item data with `applianceId`, `applianceRoute`, `applianceType`, and `deviceType`. The captured account had a `SMART_LOCK_GEN3` item with `deviceType: LOCK`; the device ID and route value are omitted. The card title was `Native Lock Pro`, and its `description` was `Battery: 70%`. That text is the source used by the battery sensor; the captured card did not expose a separate numeric battery property.
 

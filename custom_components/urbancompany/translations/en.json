@@ -8,13 +8,25 @@
           "device_id": "Browser x-device-id",
           "session_id": "Browser x-session-id"
         }
+      },
+      "context": {
+        "title": "Add the Urban Company home context",
+        "description": "The first request did not return a Native lock. Copy cityKey, homescreenAddress.placeId, homescreenAddress.formattedAddress, and locationDetails.lat/long from the same successful store_homescreen request whose response contains the lock.",
+        "data": {
+          "city_key": "Request cityKey",
+          "place_id": "Request homescreenAddress.placeId",
+          "formatted_address": "Request homescreenAddress.formattedAddress",
+          "latitude": "Request locationDetails.lat",
+          "longitude": "Request locationDetails.long"
+        }
       }
     },
     "error": {
       "invalid_auth": "The browser session identifiers were rejected or expired. Sign in again and enter the matching x-device-id and x-session-id.",
       "cannot_connect": "Could not read lock data from Urban Company. Check the Home Assistant logs and try again.",
       "fields_required": "Enter both browser session header values.",
-      "no_lock": "Urban Company returned HTTP 200, but none of the discovery request variants included a Native lock. Copy both IDs from a fresh signed-in browser request and confirm it belongs to the account with the lock."
+      "context_required": "Enter the city, saved home address, and coordinates from the successful browser request.",
+      "no_lock": "Urban Company returned HTTP 200, but the response still had no Native lock. Check that all page context values came from the same successful store_homescreen request and account."
     },
     "abort": {
       "already_configured": "An Urban Company account is already configured."
@@ -29,13 +41,25 @@
           "device_id": "Browser x-device-id",
           "session_id": "Browser x-session-id"
         }
+      },
+      "context": {
+        "title": "Update the Urban Company home context",
+        "description": "If the IDs alone do not find the lock, copy these values from the successful store_homescreen request in DevTools.",
+        "data": {
+          "city_key": "Request cityKey",
+          "place_id": "Request homescreenAddress.placeId",
+          "formatted_address": "Request homescreenAddress.formattedAddress",
+          "latitude": "Request locationDetails.lat",
+          "longitude": "Request locationDetails.long"
+        }
       }
     },
     "error": {
       "invalid_auth": "The browser session identifiers were rejected or expired. Sign in again and enter the matching x-device-id and x-session-id.",
       "cannot_connect": "Could not read lock data from Urban Company. Check the Home Assistant logs and try again.",
       "fields_required": "Enter both browser session header values.",
-      "no_lock": "Urban Company returned HTTP 200, but none of the discovery request variants included a Native lock. Copy both IDs from a fresh signed-in browser request and confirm it belongs to the account with the lock."
+      "context_required": "Enter the city, saved home address, and coordinates from the successful browser request.",
+      "no_lock": "Urban Company returned HTTP 200, but the response still had no Native lock. Check that all page context values came from the same successful store_homescreen request and account."
     }
   }
 }

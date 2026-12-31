@@ -22,7 +22,11 @@ def build_discovery_headers(device_id: str, session_id: str) -> dict[str, str]:
 
 
 def build_discovery_payloads(
-    city_key: str, latitude: float, longitude: float
+    city_key: str,
+    latitude: float,
+    longitude: float,
+    place_id: str = "",
+    formatted_address: str = "",
 ) -> list[tuple[str, dict[str, Any]]]:
     """Return progressively fuller read-only discovery requests.
 
@@ -50,8 +54,8 @@ def build_discovery_payloads(
                 "locationDetails": {"lat": latitude, "long": longitude},
                 "homescreenAddress": {
                     "ucAddress": {},
-                    "placeId": "",
-                    "formattedAddress": "",
+                    "placeId": place_id,
+                    "formattedAddress": formatted_address,
                 },
                 "visibleBottomTabs": [
                     "homescreen",

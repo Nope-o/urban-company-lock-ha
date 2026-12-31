@@ -29,6 +29,7 @@ class IntegrationLayoutTests(unittest.TestCase):
             set(translations["config"]["step"]["user"]["data"]),
             {"device_id", "session_id"},
         )
+        self.assertIn("context", translations["config"]["step"])
         self.assertFalse((INTEGRATION / "strings.json").exists())
 
     def test_runtime_modules_do_not_import_repository_root_helpers(self):

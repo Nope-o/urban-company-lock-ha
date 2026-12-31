@@ -19,7 +19,9 @@ class DiscoveryPayloadTests(unittest.TestCase):
     """Verify minimal request variants and browser session headers."""
 
     def test_tries_headers_only_request_before_page_context(self):
-        variants = PAYLOAD_MODULE.build_discovery_payloads("city_example_v2", 27.2, 78.0)
+        variants = PAYLOAD_MODULE.build_discovery_payloads(
+            "city_example_v2", 27.2, 78.0, "place-id", "Formatted address"
+        )
 
         self.assertEqual(variants[0], ("minimal", {"discoveryPage": "store_homescreen"}))
         self.assertEqual(
@@ -33,6 +35,14 @@ class DiscoveryPayloadTests(unittest.TestCase):
         self.assertEqual(
             variants[2][1]["locationDetails"],
             {"lat": 27.2, "long": 78.0},
+        )
+        self.assertEqual(
+            variants[2][1]["homescreenAddress"],
+            {
+                "ucAddress": {},
+                "placeId": "place-id",
+                "formattedAddress": "Formatted address",
+            },
         )
 
     def test_headers_use_browser_session_ids_without_bearer_token(self):
